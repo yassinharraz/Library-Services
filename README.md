@@ -11,7 +11,7 @@
 
 | Role | Name | Packages Owned | Patterns & Deliverables |
 | :--- | :--- | :--- | :--- |
-| **Member 1** | `[Name]` | `model/`, `state/` | **State** + Domain Model (`LibraryItem`, `Member`, `Loan`, `Reservation`), Domain + State UML, Problem Overview & State sections of report |
+| **Member 1** | Youssef Hatem Mohamed | `model/`, `state/` | **State** + Domain Model (`LibraryItem`, `Member`, `Loan`, `Reservation`), Domain + State UML, Problem Overview & State sections of report |
 | **Member 2** | `[Name]` | `strategy/`, `iterator/`, `repository/` | **Strategy** + **Iterator**, `Catalog`, `MemberRegistry`, `SampleDataLoader`, Strategy + Iterator UML & report sections |
 | **Member 3** | `[Name]` | `observer/`, `command/`, `service/` | **Observer** + **Command**, `LibraryService`, Observer + Command UML & report sections |
 | **Member 4** | `[Name]` | `view/`, `controller/`, `Main.java` | **MVC** (View & Controller), `DemoRunner`, UML assembly, `README.md`, final Design Report assembly |
@@ -57,7 +57,8 @@ SmartCampusLibrary/
         │   ├── ItemState.java                 [Member 1 | State interface: borrow, returnItem, reserve, cancelReservation]
         │   ├── AvailableState.java            [Member 1 | Allows borrow; rejects return & reserve]
         │   ├── BorrowedState.java             [Member 1 | Allows return & reserve; rejects borrow]
-        │   └── ReservedState.java             [Member 1 | Held for reserver; allows reserver borrow or cancel]
+        │   ├── ReservedState.java             [Member 1 | Held for reserver; allows reserver borrow or cancel]
+        │   └── StateRules.java                [Member 1 | Package-private helper: shared reservation-cancel check]
         │
         ├── strategy/                          [Pattern 2: Strategy]
         │   ├── BorrowingPolicy.java           [Member 2 | Strategy interface: getLoanDays, getMaxLoans, canBorrow]
@@ -129,6 +130,54 @@ Main
 - **`AvailableState`:** `borrow()` → `BorrowedState` | `returnItem()` → rejected | `reserve()` → rejected *(already available)*.
 - **`BorrowedState`:** `borrow()` → rejected | `reserve()` → attaches active reservation | `returnItem()` → transitions to `ReservedState` if an active reservation exists (firing `READY_FOR_PICKUP`), otherwise transitions to `AvailableState`.
 - **`ReservedState`:** `borrow()` → allowed only for the reserving member → `BorrowedState` | `cancelReservation()` → `AvailableState` | `returnItem()` → rejected *(not on loan)*.
+- **Also:** in `BorrowedState` the reserving member may `cancelReservation()` (item stays `BorrowedState`); a second reservation, or a reservation by the current borrower, is rejected. `AvailableState.cancelReservation()` is rejected (no reservation).
+
+---
+
+## Implementation Status
+
+| Member | Packages | Status |
+| :--- | :--- | :--- |
+| Member 1 — Youssef Hatem Mohamed | `model/`, `state/` | ✅ Implemented |
+| Member 2 | `strategy/`, `iterator/`, `repository/` | ⏳ Pending |
+| Member 3 | `observer/`, `command/`, `service/` | ⏳ Pending |
+| Member 4 | `view/`, `controller/`, `Main.java` | ⏳ Pending |
+
+> The project will not run end-to-end until `Main.java` (Member 4) exists. `model/` and `state/` compile on their own.
+
+### Member 1 API (for other members)
+
+**`LibraryItem`** (State Context) — `new LibraryItem(id, title, author, ItemType)`; starts in `AvailableState`.
+
+| Method | Purpose |
+| :--- | :--- |
+| `borrow(Member)` | Delegates to the current state; sets `currentBorrower`. In `ReservedState` also fulfills the reservation. |
+| `returnItem()` | Delegates to the current state; clears `currentBorrower`. Afterwards check `isReadyForPickup()` to fire `READY_FOR_PICKUP`. |
+| `reserve(Member)` / `reserve(Member, LocalDate)` | Returns the new `Reservation` (only allowed in `BorrowedState`). |
+| `cancelReservation(Member)` | Only the reserving member can cancel. |
+| `getState()`, `getStateName()`, `isAvailable()`, `isBorrowed()`, `getCurrentBorrower()`, `getActiveReservation()`, `hasActiveReservation()`, `isReadyForPickup()` | Queries (e.g. `AvailableItemsIterator` can use `isAvailable()`). |
+
+Every rejected transition throws **`IllegalStateException`** with a user-readable message — the service/controller should catch it and show `getMessage()`.
+
+**Responsibilities left to the service layer (Member 3):** `LibraryItem` only tracks its own status. `LibraryService` should check the `BorrowingPolicy` *before* calling `item.borrow(member)`, then create the loan record and close it on return:
+
+```java
+item.borrow(member);                                           // State transition (may throw)
+Loan loan = new Loan(item, member, today, policy.getLoanDays());
+member.addLoan(loan);
+// ...on return:
+Loan loan = item.getCurrentBorrower().findActiveLoan(item);    // read borrower before returning
+item.returnItem();
+loan.markReturned(today);
+if (item.isReadyForPickup()) { /* fire READY_FOR_PICKUP to item.getActiveReservation().getMember() */ }
+```
+
+| Class | Key API |
+| :--- | :--- |
+| `Member` | `getId()`, `getName()`, `getMembershipType()`, `addLoan(Loan)`, `getLoans()`, `getActiveLoans()`, `getActiveLoanCount()` *(for `BorrowingPolicy.getMaxLoans`)*, `findActiveLoan(LibraryItem)` |
+| `Loan` | Auto id `L-001…`; `getBorrowDate()`, `getDueDate()`, `getReturnDate()`, `isActive()`, `markReturned(LocalDate)`, `isOverdue(LocalDate)`, `getDaysOverdue(LocalDate)` |
+| `Reservation` | Auto id `R-001…`; `getStatus()` → `Reservation.Status` (`ACTIVE`, `CANCELLED`, `FULFILLED`), `isActive()`, `cancel()`, `fulfill()` *(called by the states)* |
+| `ItemType` / `MembershipType` | Enums with `getDisplayName()` |
 
 ---
 
