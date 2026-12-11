@@ -139,11 +139,11 @@ Main
 | Member | Packages | Status |
 | :--- | :--- | :--- |
 | Member 1 — Youssef Hatem Mohamed | `model/`, `state/` | ✅ Implemented |
-| Member 2 | `strategy/`, `iterator/`, `repository/` | ⏳ Pending |
+| Member 2 | `strategy/`, `iterator/`, `repository/` | ✅ Implemented |
 | Member 3 | `observer/`, `command/`, `service/` | ⏳ Pending |
 | Member 4 | `view/`, `controller/`, `Main.java` | ⏳ Pending |
 
-> The project will not run end-to-end until `Main.java` (Member 4) exists. `model/` and `state/` compile on their own.
+> The project will not run end-to-end until `Main.java` (Member 4) exists. `model/`, `state/`, `strategy/`, `iterator/`, and `repository/` compile on their own.
 
 ### Member 1 API (for other members)
 
@@ -178,6 +178,27 @@ if (item.isReadyForPickup()) { /* fire READY_FOR_PICKUP to item.getActiveReserva
 | `Loan` | Auto id `L-001…`; `getBorrowDate()`, `getDueDate()`, `getReturnDate()`, `isActive()`, `markReturned(LocalDate)`, `isOverdue(LocalDate)`, `getDaysOverdue(LocalDate)` |
 | `Reservation` | Auto id `R-001…`; `getStatus()` → `Reservation.Status` (`ACTIVE`, `CANCELLED`, `FULFILLED`), `isActive()`, `cancel()`, `fulfill()` *(called by the states)* |
 | `ItemType` / `MembershipType` | Enums with `getDisplayName()` |
+
+### Member 2 API (for other members)
+
+**`BorrowingPolicy`** (Strategy) — `StudentBorrowingPolicy` (14 days, max 2 loans, no `REFERENCE`) and `FacultyBorrowingPolicy` (30 days, max 5 loans, all types).
+
+| Method | Purpose |
+| :--- | :--- |
+| `BorrowingPolicy.forMembershipType(MembershipType)` | Returns the default strategy for `STUDENT` or `FACULTY`. |
+| `getPolicyName()`, `getLoanDays()`, `getMaxLoans()`, `isItemTypeAllowed(ItemType)` | Policy metadata and rules. |
+| `canBorrow(Member, LibraryItem)` | Returns `true` if the member may borrow the item under this policy. |
+| `getDenialReason(Member, LibraryItem)` | Returns a user-readable denial reason, or `null` if allowed. |
+| `validateBorrow(Member, LibraryItem)` | Throws `IllegalStateException` with the denial reason if `!canBorrow(...)`. |
+
+**`Catalog` & `CatalogIterator`** (Repository + Iterator)
+
+| Class / Method | Purpose |
+| :--- | :--- |
+| `Catalog` | `addItem(LibraryItem)`, `removeItem(id)`, `findById(id)`, `contains(id)`, `size()`, `isEmpty()`, `searchByTitle(query)`, `searchByAuthor(query)`, `search(query)` |
+| `Catalog` iterators | `createAllItemsIterator()`, `createAvailableItemsIterator()`, `createTypeFilterIterator(ItemType)` → return `CatalogIterator` (`hasNext()`, `next()`) |
+| `MemberRegistry` | `registerMember(Member)`, `removeMember(id)`, `findById(id)`, `getAllMembers()`, `findByMembershipType(MembershipType)`, `contains(id)`, `size()`, `isEmpty()` |
+| `SampleDataLoader` | `loadSampleData(Catalog, MemberRegistry)`, `loadSampleItems(Catalog)`, `loadSampleMembers(MemberRegistry)` (seeds items `I-001`..`I-008` and members `M-001`..`M-004`) |
 
 ---
 
