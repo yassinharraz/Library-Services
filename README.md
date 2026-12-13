@@ -140,10 +140,10 @@ Main
 | :--- | :--- | :--- |
 | Member 1 — Youssef Hatem Mohamed | `model/`, `state/` | ✅ Implemented |
 | Member 2 | `strategy/`, `iterator/`, `repository/` | ✅ Implemented |
-| Member 3 | `observer/`, `command/`, `service/` | ⏳ Pending |
+| Member 3 | `observer/`, `command/`, `service/` | ✅ Implemented |
 | Member 4 | `view/`, `controller/`, `Main.java` | ⏳ Pending |
 
-> The project will not run end-to-end until `Main.java` (Member 4) exists. `model/`, `state/`, `strategy/`, `iterator/`, and `repository/` compile on their own.
+> The project will not run end-to-end until `Main.java` (Member 4) exists. `model/`, `state/`, `strategy/`, `iterator/`, `repository/`, `observer/`, `command/`, and `service/` compile on their own.
 
 ### Member 1 API (for other members)
 
@@ -199,6 +199,34 @@ if (item.isReadyForPickup()) { /* fire READY_FOR_PICKUP to item.getActiveReserva
 | `Catalog` iterators | `createAllItemsIterator()`, `createAvailableItemsIterator()`, `createTypeFilterIterator(ItemType)` → return `CatalogIterator` (`hasNext()`, `next()`) |
 | `MemberRegistry` | `registerMember(Member)`, `removeMember(id)`, `findById(id)`, `getAllMembers()`, `findByMembershipType(MembershipType)`, `contains(id)`, `size()`, `isEmpty()` |
 | `SampleDataLoader` | `loadSampleData(Catalog, MemberRegistry)`, `loadSampleItems(Catalog)`, `loadSampleMembers(MemberRegistry)` (seeds items `I-001`..`I-008` and members `M-001`..`M-004`) |
+
+### Member 3 API (for Member 4)
+
+**`LibraryService`** (Service Layer) — `new LibraryService(Catalog, MemberRegistry, EventManager)` (or `new LibraryService(Catalog, MemberRegistry)`).
+
+| Method | Purpose |
+| :--- | :--- |
+| `borrowItem(memberId, itemId)` / `borrowItem(memberId, itemId, date)` | Validates `BorrowingPolicy`, transitions `LibraryItem`, records `Loan`, publishes `BORROWED`. |
+| `returnItem(itemId)` / `returnItem(itemId, date)` | Closes active `Loan`, transitions `LibraryItem`, publishes `RETURNED` (and `READY_FOR_PICKUP` if reserved). |
+| `reserveItem(memberId, itemId)` / `reserveItem(memberId, itemId, date)` | Attaches `Reservation` on borrowed item, publishes `RESERVED`. |
+| `cancelReservation(memberId, itemId)` | Cancels active reservation, publishes `RESERVATION_CANCELLED`. |
+| `setPolicyOverride(MembershipType, BorrowingPolicy)` / `clearPolicyOverride(MembershipType)` / `getPolicyFor(Member)` | Switches or inspects the active `BorrowingPolicy` at runtime. |
+| `getAllItemsIterator()`, `getAvailableItemsIterator()`, `getTypeFilterIterator(ItemType)`, `searchItems(query)`, `findItemById(id)`, `findMemberById(id)`, `getAllMembers()` | Catalog iteration, search, and member lookup helpers for the controller/view. |
+
+**`CommandInvoker` & `LibraryCommand`** (Command)
+
+| Class / Method | Purpose |
+| :--- | :--- |
+| `BorrowItemCommand`, `ReturnItemCommand`, `ReserveItemCommand`, `CancelReservationCommand` | Concrete commands delegating to `LibraryService`; expose `execute()` and `getDescription()`. |
+| `CommandInvoker` | `execute(LibraryCommand)`, `getHistory()`, `getExecutionLog()`, `getHistoryCount()`, `clearHistory()`. |
+
+**`EventManager` & Observers** (Observer)
+
+| Class / Method | Purpose |
+| :--- | :--- |
+| `EventManager` | `subscribe(LibraryEventListener)`, `unsubscribe(LibraryEventListener)`, `notifyListeners(LibraryEvent)`, `getListeners()`, `getListenerCount()`. |
+| `MemberNotificationObserver` | `getNotifications()`, `getNotificationsForMember(memberId)`, `getNotificationCount()`, `clear()`. |
+| `AuditLogObserver` | `getLogEntries()`, `getEntryCount()`, `clear()`. |
 
 ---
 
