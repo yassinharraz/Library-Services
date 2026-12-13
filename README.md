@@ -12,9 +12,9 @@
 | Role | Name | Packages Owned | Patterns & Deliverables |
 | :--- | :--- | :--- | :--- |
 | **Member 1** | Youssef Hatem Mohamed | `model/`, `state/` | **State** + Domain Model (`LibraryItem`, `Member`, `Loan`, `Reservation`), Domain + State UML, Problem Overview & State sections of report |
-| **Member 2** | `[Name]` | `strategy/`, `iterator/`, `repository/` | **Strategy** + **Iterator**, `Catalog`, `MemberRegistry`, `SampleDataLoader`, Strategy + Iterator UML & report sections |
-| **Member 3** | `[Name]` | `observer/`, `command/`, `service/` | **Observer** + **Command**, `LibraryService`, Observer + Command UML & report sections |
-| **Member 4** | `[Name]` | `view/`, `controller/`, `Main.java` | **MVC** (View & Controller), `DemoRunner`, UML assembly, `README.md`, final Design Report assembly |
+| **Member 2** | Alfred Wagih | `strategy/`, `iterator/`, `repository/` | **Strategy** + **Iterator**, `Catalog`, `MemberRegistry`, `SampleDataLoader`, Strategy + Iterator UML & report sections |
+| **Member 3** | Ahmed Ayman | `observer/`, `command/`, `service/` | **Observer** + **Command**, `LibraryService`, Observer + Command UML & report sections |
+| **Member 4** | Yassin Ayman | `view/`, `controller/`, `Main.java` | **MVC** (View & Controller), `DemoRunner`, UML assembly, `README.md`, final Design Report assembly |
 
 ---
 
@@ -139,11 +139,11 @@ Main
 | Member | Packages | Status |
 | :--- | :--- | :--- |
 | Member 1 — Youssef Hatem Mohamed | `model/`, `state/` | ✅ Implemented |
-| Member 2 | `strategy/`, `iterator/`, `repository/` | ✅ Implemented |
-| Member 3 | `observer/`, `command/`, `service/` | ✅ Implemented |
-| Member 4 | `view/`, `controller/`, `Main.java` | ⏳ Pending |
+| Member 2 — Alfred Wagih | `strategy/`, `iterator/`, `repository/` | ✅ Implemented |
+| Member 3 — Ahmed Ayman | `observer/`, `command/`, `service/` | ✅ Implemented |
+| Member 4 — Yassin Ayman | `view/`, `controller/`, `Main.java` | ✅ Implemented |
 
-> The project will not run end-to-end until `Main.java` (Member 4) exists. `model/`, `state/`, `strategy/`, `iterator/`, `repository/`, `observer/`, `command/`, and `service/` compile on their own.
+> All packages are implemented and compile/run end-to-end. Use `java -cp out library.Main --demo` to run the scripted demonstration directly, or `java -cp out library.Main` for the startup menu.
 
 ### Member 1 API (for other members)
 
