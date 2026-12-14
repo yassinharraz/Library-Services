@@ -5,11 +5,6 @@ import library.model.ItemType;
 import library.model.LibraryItem;
 import library.model.Member;
 
-/**
- * Borrowing policy for faculty members: 30-day loan period, at most 5
- * concurrent active loans, and all item types (including
- * {@link ItemType#REFERENCE}) are allowed.
- */
 public class FacultyBorrowingPolicy implements BorrowingPolicy {
 
     public static final int LOAN_DAYS = 30;

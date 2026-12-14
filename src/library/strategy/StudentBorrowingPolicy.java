@@ -5,11 +5,6 @@ import library.model.ItemType;
 import library.model.LibraryItem;
 import library.model.Member;
 
-/**
- * Borrowing policy for student members: 14-day loan period, at most 2
- * concurrent active loans, and {@link ItemType#REFERENCE} items may not be
- * checked out.
- */
 public class StudentBorrowingPolicy implements BorrowingPolicy {
 
     public static final int LOAN_DAYS = 14;

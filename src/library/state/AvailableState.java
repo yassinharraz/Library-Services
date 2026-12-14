@@ -5,10 +5,6 @@ import library.model.LibraryItem;
 import library.model.Member;
 import library.model.Reservation;
 
-/**
- * The item is on the shelf. It can be borrowed; it cannot be returned
- * (it is not on loan) or reserved (it can simply be borrowed instead).
- */
 public final class AvailableState implements ItemState {
 
     private static final AvailableState INSTANCE = new AvailableState();

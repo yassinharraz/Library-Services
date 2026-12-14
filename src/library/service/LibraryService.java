@@ -19,12 +19,6 @@ import library.repository.Catalog;
 import library.repository.MemberRegistry;
 import library.strategy.BorrowingPolicy;
 
-/**
- * Application service layer coordinating {@link Catalog},
- * {@link MemberRegistry}, {@link BorrowingPolicy}, {@link LibraryItem}
- * state transitions, {@link Loan}/{@link Reservation} records, and
- * {@link EventManager} notifications.
- */
 public class LibraryService {
 
     private final Catalog catalog;
@@ -46,22 +40,17 @@ public class LibraryService {
         this.eventManager = Objects.requireNonNull(eventManager, "eventManager");
     }
 
-    // ----- Policy (Strategy) configuration -----
-
-    /** Overrides the borrowing policy for a membership type at runtime. */
     public void setPolicyOverride(MembershipType membershipType, BorrowingPolicy policy) {
         Objects.requireNonNull(membershipType, "membershipType");
         Objects.requireNonNull(policy, "policy");
         policyOverrides.put(membershipType, policy);
     }
 
-    /** Restores the default borrowing policy for the given membership type. */
     public void clearPolicyOverride(MembershipType membershipType) {
         Objects.requireNonNull(membershipType, "membershipType");
         policyOverrides.remove(membershipType);
     }
 
-    /** Returns the active borrowing policy for the given member. */
     public BorrowingPolicy getPolicyFor(Member member) {
         Objects.requireNonNull(member, "member");
         BorrowingPolicy override = policyOverrides.get(member.getMembershipType());
@@ -70,17 +59,10 @@ public class LibraryService {
                 : BorrowingPolicy.forMembershipType(member.getMembershipType());
     }
 
-    // ----- Circulation operations -----
-
-    /** Lends an item to a member using today's date. */
     public Loan borrowItem(String memberId, String itemId) {
         return borrowItem(memberId, itemId, LocalDate.now());
     }
 
-    /**
-     * Validates the member's {@link BorrowingPolicy}, transitions the item's
-     * state, records the {@link Loan}, and publishes a {@code BORROWED} event.
-     */
     public Loan borrowItem(String memberId, String itemId, LocalDate borrowDate) {
         Objects.requireNonNull(borrowDate, "borrowDate");
         Member member = requireMember(memberId);
@@ -104,16 +86,10 @@ public class LibraryService {
         return loan;
     }
 
-    /** Returns a borrowed item using today's date. */
     public Loan returnItem(String itemId) {
         return returnItem(itemId, LocalDate.now());
     }
 
-    /**
-     * Transitions the item back from loan, closes the active {@link Loan},
-     * publishes {@code RETURNED}, and publishes {@code READY_FOR_PICKUP} if
-     * an active reservation is now held for pickup.
-     */
     public Loan returnItem(String itemId, LocalDate returnDate) {
         Objects.requireNonNull(returnDate, "returnDate");
         LibraryItem item = requireItem(itemId);
@@ -148,12 +124,10 @@ public class LibraryService {
         return activeLoan;
     }
 
-    /** Places a reservation on a borrowed item using today's date. */
     public Reservation reserveItem(String memberId, String itemId) {
         return reserveItem(memberId, itemId, LocalDate.now());
     }
 
-    /** Places a reservation on a borrowed item and publishes {@code RESERVED}. */
     public Reservation reserveItem(String memberId, String itemId, LocalDate reservationDate) {
         Objects.requireNonNull(reservationDate, "reservationDate");
         Member member = requireMember(memberId);
@@ -169,7 +143,6 @@ public class LibraryService {
         return reservation;
     }
 
-    /** Cancels an active reservation and publishes {@code RESERVATION_CANCELLED}. */
     public void cancelReservation(String memberId, String itemId) {
         Member member = requireMember(memberId);
         LibraryItem item = requireItem(itemId);
@@ -182,8 +155,6 @@ public class LibraryService {
                 member,
                 "Cancelled reservation on '" + item.getTitle() + "'."));
     }
-
-    // ----- Queries & iterators -----
 
     public CatalogIterator getAllItemsIterator() {
         return catalog.createAllItemsIterator();
@@ -224,8 +195,6 @@ public class LibraryService {
     public EventManager getEventManager() {
         return eventManager;
     }
-
-    // ----- Lookup helpers -----
 
     private Member requireMember(String memberId) {
         if (memberId == null || memberId.isBlank()) {

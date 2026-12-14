@@ -1,8 +1,5 @@
 package library.model;
 
-/**
- * Kinds of items held in the library catalog.
- */
 public enum ItemType {
     BOOK("Book"),
     REFERENCE("Reference"),

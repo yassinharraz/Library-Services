@@ -6,23 +6,16 @@ import library.model.LibraryItem;
 import library.model.Member;
 import library.model.MembershipType;
 
-/**
- * Seeds a {@link Catalog} and {@link MemberRegistry} with initial sample
- * items across all {@link ItemType} values and sample members across both
- * {@link MembershipType} categories.
- */
 public final class SampleDataLoader {
 
     private SampleDataLoader() {
     }
 
-    /** Populates both the catalog and the member registry with sample data. */
     public static void loadSampleData(Catalog catalog, MemberRegistry registry) {
         loadSampleItems(catalog);
         loadSampleMembers(registry);
     }
 
-    /** Populates the catalog with sample books, reference works, and journals. */
     public static void loadSampleItems(Catalog catalog) {
         Objects.requireNonNull(catalog, "catalog");
 
@@ -52,7 +45,6 @@ public final class SampleDataLoader {
                 "ACM", ItemType.JOURNAL));
     }
 
-    /** Populates the member registry with sample student and faculty members. */
     public static void loadSampleMembers(MemberRegistry registry) {
         Objects.requireNonNull(registry, "registry");
 

@@ -4,9 +4,6 @@ import java.time.LocalDate;
 import java.util.Objects;
 import library.service.LibraryService;
 
-/**
- * Concrete Command that encapsulates a borrow-item request.
- */
 public class BorrowItemCommand implements LibraryCommand {
 
     private final LibraryService service;

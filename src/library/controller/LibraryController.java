@@ -22,11 +22,6 @@ import library.strategy.FacultyBorrowingPolicy;
 import library.strategy.StudentBorrowingPolicy;
 import library.view.ConsoleView;
 
-/**
- * Controller in the MVC pattern. Mediates between {@link ConsoleView},
- * {@link LibraryService}, and {@link CommandInvoker}, keeping View and Model
- * decoupled.
- */
 public class LibraryController {
 
     private final LibraryService service;
@@ -51,7 +46,6 @@ public class LibraryController {
         this.demoRunner = Objects.requireNonNull(demoRunner, "demoRunner");
     }
 
-    /** Entry loop for choosing Demo Mode or Interactive Console Mode. */
     public void start() {
         view.showWelcomeBanner();
         boolean running = true;
@@ -75,7 +69,6 @@ public class LibraryController {
         }
     }
 
-    /** Interactive console menu loop. */
     public void runInteractiveMenu() {
         boolean inMenu = true;
         while (inMenu) {

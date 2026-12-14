@@ -4,10 +4,6 @@ import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.Objects;
 
-/**
- * A record of an item lent to a member. A loan is active until it is
- * marked as returned.
- */
 public class Loan {
 
     private static int nextNumber = 1;
@@ -19,10 +15,6 @@ public class Loan {
     private final LocalDate dueDate;
     private LocalDate returnDate;
 
-    /**
-     * @param loanDays loan length in days, normally taken from the member's
-     *                 borrowing policy
-     */
     public Loan(LibraryItem item, Member member, LocalDate borrowDate, int loanDays) {
         if (loanDays <= 0) {
             throw new IllegalArgumentException("Loan length must be at least one day.");
@@ -54,7 +46,6 @@ public class Loan {
         return dueDate;
     }
 
-    /** The date the item came back, or null while the loan is active. */
     public LocalDate getReturnDate() {
         return returnDate;
     }
@@ -63,7 +54,6 @@ public class Loan {
         return returnDate == null;
     }
 
-    /** Closes the loan. */
     public void markReturned(LocalDate date) {
         Objects.requireNonNull(date, "date");
         if (!isActive()) {
@@ -75,12 +65,10 @@ public class Loan {
         this.returnDate = date;
     }
 
-    /** True if the loan is still active and the given date is past the due date. */
     public boolean isOverdue(LocalDate today) {
         return isActive() && today.isAfter(dueDate);
     }
 
-    /** Days past the due date on the given date (0 if not overdue). */
     public long getDaysOverdue(LocalDate today) {
         LocalDate end = isActive() ? today : returnDate;
         long days = ChronoUnit.DAYS.between(dueDate, end);

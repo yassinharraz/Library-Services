@@ -7,9 +7,6 @@ import java.util.Objects;
 import library.model.ItemType;
 import library.model.LibraryItem;
 
-/**
- * Iterates only over catalog items matching a specified {@link ItemType}.
- */
 public class TypeFilterIterator implements CatalogIterator {
 
     private final List<LibraryItem> items;

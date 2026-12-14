@@ -6,10 +6,6 @@ import java.util.NoSuchElementException;
 import java.util.Objects;
 import library.model.LibraryItem;
 
-/**
- * Iterates only over catalog items that are currently available
- * ({@link LibraryItem#isAvailable()}).
- */
 public class AvailableItemsIterator implements CatalogIterator {
 
     private final List<LibraryItem> items;

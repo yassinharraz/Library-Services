@@ -8,10 +8,6 @@ import java.util.Map;
 import java.util.Objects;
 import library.model.Member;
 
-/**
- * Concrete Observer #1: records user-facing notices and alerts for library
- * members (such as loan confirmations, reservation holds, and pickup alerts).
- */
 public class MemberNotificationObserver implements LibraryEventListener {
 
     private final List<String> notifications = new ArrayList<>();
@@ -42,12 +38,10 @@ public class MemberNotificationObserver implements LibraryEventListener {
         return "[" + prefix + "] To " + recipient + ": " + event.getMessage();
     }
 
-    /** All recorded member notifications in chronological order, read-only. */
     public List<String> getNotifications() {
         return Collections.unmodifiableList(notifications);
     }
 
-    /** Notifications addressed to the specified member ID, read-only. */
     public List<String> getNotificationsForMember(String memberId) {
         if (memberId == null) {
             return Collections.emptyList();

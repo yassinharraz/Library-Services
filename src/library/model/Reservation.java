@@ -3,11 +3,6 @@ package library.model;
 import java.time.LocalDate;
 import java.util.Objects;
 
-/**
- * A member's hold on an item that is currently on loan. Created ACTIVE;
- * ends either CANCELLED (member withdrew it) or FULFILLED (member
- * borrowed the item).
- */
 public class Reservation {
 
     public enum Status {

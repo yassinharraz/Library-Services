@@ -6,10 +6,6 @@ import java.util.NoSuchElementException;
 import java.util.Objects;
 import library.model.LibraryItem;
 
-/**
- * Iterates over every {@link LibraryItem} in a catalog snapshot in
- * insertion order.
- */
 public class AllItemsIterator implements CatalogIterator {
 
     private final List<LibraryItem> items;

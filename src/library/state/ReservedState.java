@@ -5,12 +5,6 @@ import library.model.LibraryItem;
 import library.model.Member;
 import library.model.Reservation;
 
-/**
- * The item has been returned and is held for the member who reserved it.
- * Only that member can borrow it (fulfilling the reservation) or cancel
- * the hold (making it available). It cannot be returned (it is not on
- * loan) or reserved again.
- */
 public final class ReservedState implements ItemState {
 
     private static final ReservedState INSTANCE = new ReservedState();

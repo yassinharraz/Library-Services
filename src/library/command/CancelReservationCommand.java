@@ -3,9 +3,6 @@ package library.command;
 import java.util.Objects;
 import library.service.LibraryService;
 
-/**
- * Concrete Command that encapsulates a reservation-cancellation request.
- */
 public class CancelReservationCommand implements LibraryCommand {
 
     private final LibraryService service;

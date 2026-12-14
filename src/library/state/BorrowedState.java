@@ -5,14 +5,6 @@ import library.model.LibraryItem;
 import library.model.Member;
 import library.model.Reservation;
 
-/**
- * The item is on loan. It can be returned and reserved by another member;
- * it cannot be borrowed. On return it moves to {@link ReservedState} if a
- * reservation is waiting, otherwise to {@link AvailableState}.
- *
- * <p>Only one active reservation per item is supported. The reserving
- * member may also cancel the reservation while the item is still on loan.
- */
 public final class BorrowedState implements ItemState {
 
     private static final BorrowedState INSTANCE = new BorrowedState();
@@ -58,7 +50,6 @@ public final class BorrowedState implements ItemState {
     @Override
     public void cancelReservation(LibraryItem item, Member member) {
         StateRules.cancelOwnReservation(item, member);
-        // The item stays on loan.
     }
 
     @Override

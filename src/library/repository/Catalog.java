@@ -14,17 +14,10 @@ import library.iterator.TypeFilterIterator;
 import library.model.ItemType;
 import library.model.LibraryItem;
 
-/**
- * In-memory repository for {@link LibraryItem} instances and the Aggregate
- * in the Iterator pattern. Callers traverse the catalog via the
- * {@link CatalogIterator} factory methods without accessing its internal
- * collection directly.
- */
 public class Catalog {
 
     private final Map<String, LibraryItem> itemsById = new LinkedHashMap<>();
 
-    /** Adds an item to the catalog; rejects duplicate item IDs. */
     public void addItem(LibraryItem item) {
         Objects.requireNonNull(item, "item");
         if (itemsById.containsKey(item.getId())) {
@@ -34,7 +27,6 @@ public class Catalog {
         itemsById.put(item.getId(), item);
     }
 
-    /** Removes the item with the given ID, returning true if it existed. */
     public boolean removeItem(String id) {
         if (id == null) {
             return false;
@@ -42,7 +34,6 @@ public class Catalog {
         return itemsById.remove(id) != null;
     }
 
-    /** Returns the item with the given ID, or {@code null} if not found. */
     public LibraryItem findById(String id) {
         if (id == null) {
             return null;
@@ -62,9 +53,6 @@ public class Catalog {
         return itemsById.isEmpty();
     }
 
-    // ----- Search methods -----
-
-    /** Case-insensitive substring search against item titles. */
     public List<LibraryItem> searchByTitle(String query) {
         if (query == null || query.isBlank()) {
             return Collections.emptyList();
@@ -79,7 +67,6 @@ public class Catalog {
         return Collections.unmodifiableList(matches);
     }
 
-    /** Case-insensitive substring search against item authors. */
     public List<LibraryItem> searchByAuthor(String query) {
         if (query == null || query.isBlank()) {
             return Collections.emptyList();
@@ -94,7 +81,6 @@ public class Catalog {
         return Collections.unmodifiableList(matches);
     }
 
-    /** Case-insensitive substring search across item ID, title, and author. */
     public List<LibraryItem> search(String query) {
         if (query == null || query.isBlank()) {
             return Collections.emptyList();
@@ -111,19 +97,14 @@ public class Catalog {
         return Collections.unmodifiableList(matches);
     }
 
-    // ----- Iterator factory methods -----
-
-    /** Returns an iterator over all items currently in the catalog. */
     public CatalogIterator createAllItemsIterator() {
         return new AllItemsIterator(new ArrayList<>(itemsById.values()));
     }
 
-    /** Returns an iterator over items currently in the Available state. */
     public CatalogIterator createAvailableItemsIterator() {
         return new AvailableItemsIterator(new ArrayList<>(itemsById.values()));
     }
 
-    /** Returns an iterator over items matching the specified {@link ItemType}. */
     public CatalogIterator createTypeFilterIterator(ItemType type) {
         Objects.requireNonNull(type, "type");
         return new TypeFilterIterator(new ArrayList<>(itemsById.values()), type);

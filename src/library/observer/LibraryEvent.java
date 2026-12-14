@@ -5,10 +5,6 @@ import java.util.Objects;
 import library.model.LibraryItem;
 import library.model.Member;
 
-/**
- * Immutable event payload passed to {@link LibraryEventListener} instances
- * when a circulation action occurs.
- */
 public class LibraryEvent {
 
     private final LibraryEventType type;
@@ -45,7 +41,6 @@ public class LibraryEvent {
         return item;
     }
 
-    /** The member associated with this event, or {@code null} if not applicable. */
     public Member getMember() {
         return member;
     }

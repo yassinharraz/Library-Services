@@ -7,10 +7,6 @@ import java.util.List;
 import java.util.Objects;
 import library.model.Member;
 
-/**
- * Concrete Observer #2: maintains a timestamped audit trail of every
- * circulation event published through {@link EventManager}.
- */
 public class AuditLogObserver implements LibraryEventListener {
 
     private static final DateTimeFormatter TIMESTAMP_FORMAT =
@@ -34,7 +30,6 @@ public class AuditLogObserver implements LibraryEventListener {
         logEntries.add(entry);
     }
 
-    /** All timestamped audit log entries in chronological order, read-only. */
     public List<String> getLogEntries() {
         return Collections.unmodifiableList(logEntries);
     }

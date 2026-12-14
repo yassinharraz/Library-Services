@@ -4,9 +4,6 @@ import java.time.LocalDate;
 import java.util.Objects;
 import library.service.LibraryService;
 
-/**
- * Concrete Command that encapsulates a return-item request.
- */
 public class ReturnItemCommand implements LibraryCommand {
 
     private final LibraryService service;

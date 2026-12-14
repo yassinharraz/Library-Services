@@ -10,11 +10,6 @@ import library.model.Member;
 import library.model.MembershipType;
 import library.model.Reservation;
 
-/**
- * Console View in the MVC pattern. Responsible solely for rendering menus,
- * tables, notifications, and error messages, and reading raw user input.
- * Contains no business logic.
- */
 public class ConsoleView {
 
     private static final String LINE =
@@ -31,8 +26,6 @@ public class ConsoleView {
     public ConsoleView(Scanner scanner) {
         this.scanner = scanner;
     }
-
-    // ----- Banners & Menus -----
 
     public void showWelcomeBanner() {
         System.out.println(LINE);
@@ -85,8 +78,6 @@ public class ConsoleView {
         System.out.println(THIN_LINE);
     }
 
-    // ----- Input Helpers -----
-
     public String prompt(String label) {
         System.out.print(label + ": ");
         return scanner.nextLine().trim();
@@ -133,8 +124,6 @@ public class ConsoleView {
             showError("Invalid choice. Select 1-" + types.length + ".");
         }
     }
-
-    // ----- Display Helpers -----
 
     public void showMessage(String message) {
         System.out.println(message);

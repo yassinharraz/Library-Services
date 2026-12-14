@@ -1,8 +1,5 @@
 package library.observer;
 
-/**
- * Categories of circulation events published by the library service.
- */
 public enum LibraryEventType {
 
     BORROWED("Borrowed"),
