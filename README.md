@@ -1,8 +1,7 @@
 # Smart Campus Services — Scenario A: Library Services
 
 **Course:** CSE336s — Software Design Patterns (Fall 2026)  
-**Scenario:** Scenario A — Library Services (Borrowing and returning library items)  
-**Team ID:** `[TBD]`  
+**Scenario:** Scenario A — Library Services (Borrowing and returning library items)   
 **Java Version:** Java 17+ (NetBeans-ready, console application)
 
 ---
